@@ -6,9 +6,9 @@
 html{background:var(--bg);scrollbar-color:#a8752c var(--panel)}
 body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.75 Notice,"Malgun Gothic",sans-serif;word-break:keep-all}
 .wrap{max-width:1200px;margin:0 auto;padding:20px 28px 56px}
-/* 맨 위 단추 줄: 글을 내려도 화면 위에 그대로 */
-.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;min-height:62px;margin:-20px -28px 14px;padding:10px 28px;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar b{font-size:22px;color:var(--head)}
+/* 목록으로 가는 단추: 오른쪽 위에 떠 있어 글 자리를 안 먹고, 글을 내려도 그대로 */
+#back{position:fixed;top:12px;right:28px;z-index:5}
+.post header{padding-right:64px}
 a{color:inherit;text-decoration:none}
 .btn,.filters button{font:inherit;font-size:15px;line-height:1;padding:10px 14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:3px;cursor:pointer}
 .btn:hover,.filters button:hover{background:var(--hover)}
@@ -16,11 +16,14 @@ a{color:inherit;text-decoration:none}
 .filters [aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--bg)}
 :focus-visible{outline:2px solid var(--mark);outline-offset:2px}
 .list{list-style:none;margin:0;padding:0;border-top:2px solid var(--line)}
-.list a{display:grid;grid-template-columns:168px 1fr;gap:20px;align-items:center;padding:14px 8px;border-bottom:1px solid var(--line)}
+/* 목록은 글마다 한 줄: 말머리 · 제목 · 날짜 */
+.list a{display:block;padding:9px 8px;border-bottom:1px solid var(--line)}
+.list a>div{display:flex;align-items:baseline;gap:12px}
+.list .kind{flex:0 0 84px;align-self:center}
 .list a:hover{background:var(--hover)}
-.list img.th{width:168px;height:94px;object-fit:cover;display:block;border:1px solid var(--line)}
-.list a.no{grid-template-columns:1fr}
-.list h2{font-size:19px;line-height:1.4;margin:2px 0}
+.list img.th{display:none}
+.list h2{font-size:18px;line-height:1.5;margin:0}
+.list p{flex:none}
 .list p,.meta{margin:0;color:var(--sub);font-size:15px}
 .kind{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--mark)}
 .kind img{width:18px;height:18px}
@@ -37,6 +40,6 @@ figcaption{font-size:14px;color:var(--sub);margin-top:6px}
 .mosaic img{width:100%;height:100%;object-fit:cover;display:block}
 .mosaic span{position:absolute;inset:auto 0 0;padding:34px 14px 10px;font-size:20px;font-weight:800;line-height:1.3;background:linear-gradient(transparent,rgba(8,4,0,.88))}
 .mosaic .tall{grid-row:span 2}
-@media(max-width:720px){.wrap{padding:14px 14px 40px}.bar{margin:-14px -14px 12px;padding:8px 14px;min-height:56px}.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:140px}.list a{grid-template-columns:110px 1fr;gap:12px}.list img.th{width:110px;height:70px}.post h1{font-size:24px}}
+@media(max-width:720px){.wrap{padding:14px 14px 40px}#back{top:8px;right:14px}.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:140px}.list a>div{flex-wrap:wrap;gap:0 10px}.post h1{font-size:24px}}
 /* 게임 웹 칸(z배)일 때 굴림 막대도 같은 배로 */
 html.z{scrollbar-color:auto}html.z::-webkit-scrollbar{width:calc(17px*var(--z))}html.z::-webkit-scrollbar-track{background:var(--panel)}html.z::-webkit-scrollbar-thumb{background:#a8752c}
